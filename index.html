@@ -225,6 +225,43 @@
     .btn-fore-pill.warn { background: #FFF6E8; color: #9A5508; border: 1.5px solid #F0C98D; }
     .btn-fore-pill.danger { background: #FDEEEF; color: var(--danger); border: 1.5px solid #F4C0C2; }
 
+    /* Opsi tindak lanjut saat pencarian driver habis */
+    .to-head { display:flex; align-items:baseline; justify-content:space-between; margin:14px 2px 8px; }
+    .to-head b { font-size:13px; font-weight:800; color:var(--text-main); }
+    .to-head span { font-size:10.5px; color:var(--text-muted); }
+    .to-opt {
+      width:100%; display:flex; align-items:center; gap:12px;
+      text-align:left; cursor:pointer; margin:0 0 8px;
+      padding:13px 12px 13px 13px; border-radius:16px;
+      background:#fff; border:1.5px solid var(--border); color:var(--text-main);
+      transition:transform .12s, background .12s, border-color .12s;
+    }
+    .to-opt:active { transform:scale(0.985); }
+    .to-opt:focus-visible { outline:3px solid rgba(0,96,65,.35); outline-offset:2px; }
+    .to-ico {
+      width:40px; height:40px; border-radius:50%; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .to-txt { flex:1; min-width:0; }
+    .to-title { display:block; font-size:13px; font-weight:800; line-height:1.25; }
+    .to-desc { display:block; font-size:11px; line-height:1.4; margin-top:2px; color:var(--text-sec); }
+    .to-chev { flex-shrink:0; opacity:.55; }
+
+    .to-opt.keep { background:var(--fore-green); border-color:var(--fore-green); color:#fff; box-shadow:0 6px 16px rgba(0,96,65,.25); }
+    .to-opt.keep:active { background:var(--fore-dark); }
+    .to-opt.keep .to-ico { background:rgba(255,255,255,.16); color:#fff; }
+    .to-opt.keep .to-desc { color:rgba(255,255,255,.82); }
+
+    .to-opt.pickup { background:#B86B11; border-color:#B86B11; color:#fff; box-shadow:0 6px 16px rgba(184,107,17,.28); }
+    .to-opt.pickup:active { background:#9A5508; border-color:#9A5508; }
+    .to-opt.pickup .to-ico { background:rgba(255,255,255,.18); color:#fff; }
+    .to-opt.pickup .to-desc { color:rgba(255,255,255,.88); }
+
+    .to-opt.cancel { margin-bottom:0; background:var(--danger); border-color:var(--danger); color:#fff; box-shadow:0 6px 16px rgba(217,56,58,.26); }
+    .to-opt.cancel:active { background:#B82C2E; border-color:#B82C2E; }
+    .to-opt.cancel .to-ico { background:rgba(255,255,255,.18); color:#fff; }
+    .to-opt.cancel .to-desc { color:rgba(255,255,255,.88); }
+
     .sticky-footer {
       background: #fff;
       border-top: 1px solid var(--border);
@@ -2042,10 +2079,6 @@
     }
 
     /* Gojek App POV Screen */
-    .android-status.gojek-green {
-      background: #00880D !important;
-      color: #FFFFFF !important;
-    }
     #scr-gojek { background: #F5F6F8; }
     .gj-header {
       background: linear-gradient(135deg, #00880D 0%, #00A619 100%);
@@ -2156,9 +2189,88 @@
     }
     .gj-btn-green:disabled { background: #A7CBB0; cursor: default; }
 
+
+    /* ===== Beranda Gojek (meniru tampilan asli) ===== */
+    .android-status.gojek-green { background: #C5F2A0 !important; color: #1A1F1D !important; }
+    #scr-gojek { background: #F5F6F8; position: relative; }
+    .gj-top { background: linear-gradient(180deg, #C5F2A0 0%, #CFF4AE 45%, #F6FBF2 100%); padding: 6px 14px 0; }
+    .gj-search-row { display: flex; gap: 8px; align-items: center; }
+    .gj-search { flex: 1; height: 40px; border-radius: 99px; background: rgba(255,255,255,0.88); border: 1px solid #DDE6D6; display: flex; align-items: center; gap: 9px; padding: 0 13px; font-size: 14px; color: #4A5550; }
+    .gj-hangus { height: 40px; border-radius: 99px; background: linear-gradient(180deg,#FFD84A,#F5B700); border: 2px solid #E9A400; display: flex; align-items: center; gap: 5px; padding: 0 10px 0 8px; font-size: 10.5px; font-weight: 800; line-height: 1.05; color: #2A2200; box-shadow: 0 2px 6px rgba(200,140,0,0.3); }
+    .gj-avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #F6F1A8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .gj-promo { position: relative; margin-top: 16px; border: 1.5px solid #5DBB4A; border-radius: 16px; background: #C0EF98; padding: 20px 12px 26px; min-height: 148px; overflow: hidden; }
+    .gj-promo-label { position: absolute; top: -1px; left: 14px; transform: translateY(-50%); background: #CBF3A8; padding: 0 6px; font-size: 11.5px; font-weight: 800; color: #1F7A1B; z-index: 2; }
+    .gj-promo h3 { margin: 0; font-size: 19.5px; line-height: 1.02; font-weight: 900; color: #1F5E1B; text-transform: uppercase; letter-spacing: -0.3px; }
+    .gj-promo small { display: block; margin-top: 9px; font-size: 10.5px; font-weight: 800; color: #1F4D1B; }
+    .gj-promo-art { position: absolute; right: 0; top: 4px; bottom: 0; width: 46%; }
+    .gj-wallet { position: relative; margin-top: -26px; background: #fff; border-radius: 16px; border: 1px solid #E4E8E5; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; z-index: 3; }
+    .gj-wact { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: #4A5550; position: relative; min-width: 50px; }
+    .gj-wact .ico { width: 28px; height: 28px; border-radius: 9px; background: #1AA3E0; display: flex; align-items: center; justify-content: center; }
+    .gj-wbadge { position: absolute; top: -7px; right: 2px; background: #E53935; color: #fff; font-size: 9px; font-weight: 800; min-width: 15px; height: 15px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; }
+    .gj-svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 10px; padding: 14px 10px 6px; background: #F6FBF2; }
+    .gj-svc { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; color: #4A5550; font-weight: 500; cursor: pointer; }
+    .gj-svc-tile { position: relative; width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+    .gj-svc-badge { position: absolute; top: -7px; left: -7px; background: #2B2F2E; color: #fff; font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 8px; z-index: 2; white-space: nowrap; }
+    .gj-plus { position: relative; margin: 8px 14px 4px; border-radius: 12px; background: linear-gradient(90deg,#B6E84C,#A4DD3F 50%,#B6E84C); border: 1px solid #94D03A; padding: 11px 10px 12px; text-align: center; }
+    .gj-plus .tkt { position: absolute; top: 6px; width: 26px; height: 34px; border-radius: 5px; background: #3FA52A; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .gj-plus button { margin-top: 7px; border: none; background: #00880D; color: #fff; font-size: 12.5px; font-weight: 800; padding: 8px 20px; border-radius: 99px; cursor: pointer; }
+    .gj-sec-title { display: flex; align-items: center; gap: 10px; padding: 16px 14px 10px; font-size: 15px; font-weight: 800; color: #161B19; }
+    .gj-sec-title::after { content: ''; flex: 1; border-top: 1px dashed #D3D9D5; }
+    .gj-rec-row { display: flex; gap: 10px; overflow-x: auto; padding: 0 14px 12px; }
+    .gj-rec-row::-webkit-scrollbar { display: none; }
+    .gj-rec { flex: 0 0 272px; background: #fff; border: 1px solid #DDE3DE; border-radius: 14px; padding: 12px 14px 10px; }
+    .gj-rec-logo { font-size: 17px; font-weight: 900; letter-spacing: -0.5px; color: #00880D; display: flex; align-items: center; gap: 4px; }
+    .gj-rec-logo i { font-style: italic; background: #00880D; color: #fff; font-size: 7.5px; font-weight: 800; padding: 2px 4px; border-radius: 3px; letter-spacing: 0; }
+    .gj-rec-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #D8DEDA; margin-top: 10px; padding-top: 9px; font-size: 12.5px; color: #66706B; }
+    .gj-rec-foot b { color: #00880D; font-size: 14px; }
+    .gj-nav { height: 62px; background: #fff; border-top: 1px solid #E5E8E6; display: flex; flex-shrink: 0; }
+    .gj-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: #66706B; cursor: pointer; border-top: 3px solid transparent; background: none; border-left: 0; border-right: 0; border-bottom: 0; padding: 0; }
+    .gj-nav-item.active { color: #161B19; font-weight: 700; border-top-color: #00880D; background: linear-gradient(180deg,#E3F5D8,#fff 75%); }
+    .gj-spin { position: absolute; right: 4px; bottom: 80px; width: 84px; height: 92px; z-index: 30; }
+    .gj-spin .hex { position: absolute; inset: 0 0 8px; background: linear-gradient(160deg,#9A63E6,#6E3FC0); clip-path: polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%); display: flex; align-items: center; justify-content: center; }
+    .gj-spin .wheel { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; background: conic-gradient(#F9D423 0 60deg,#EF5B5B 60deg 120deg,#5BC0EB 120deg 180deg,#9BC53D 180deg 240deg,#F9A03F 240deg 300deg,#C77DFF 300deg 360deg); animation: gjspin 6s linear infinite; position: relative; }
+    .gj-spin .wheel::after { content: ''; position: absolute; inset: 19px; border-radius: 50%; background: #fff; }
+    .gj-spin .pill { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #00B013; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 11px; border-radius: 99px; border: 1.5px solid #fff; white-space: nowrap; }
+    .gj-spin .x { position: absolute; top: 2px; right: -2px; width: 17px; height: 17px; border-radius: 50%; background: #4A4F4C; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; cursor: pointer; z-index: 2; }
+    @keyframes gjspin { to { transform: rotate(360deg); } }
+
+    /* Dialog nama pembeli */
+    .buyer-edit { margin-top:3px; padding:0; border:0; background:none; cursor:pointer;
+      font:inherit; font-size:11.5px; font-weight:700; color:var(--fore-green); text-decoration:underline; text-underline-offset:2px; }
+    .nm-overlay { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center;
+      padding:16px; background:rgba(7,28,20,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .nm-overlay.show { display:flex; }
+    .nm-card { width:100%; max-width:360px; background:#fff; border-radius:22px; padding:26px 22px 20px;
+      box-shadow:0 24px 60px rgba(0,0,0,.35); color:var(--text-main); }
+    .nm-card h2 { margin:0 0 6px; font-size:20px; font-weight:800; line-height:1.25; }
+    .nm-card p { margin:0 0 18px; font-size:13px; line-height:1.5; color:var(--text-sec); }
+    .nm-input { width:100%; box-sizing:border-box; padding:13px 14px; font:inherit; font-size:16px; font-weight:600;
+      border:1.5px solid #D5DBD8; border-radius:14px; outline:none; color:var(--text-main); background:#fff; }
+    .nm-input:focus { border-color:var(--fore-green); box-shadow:0 0 0 3px rgba(0,96,65,.15); }
+    .nm-preview { margin:10px 2px 18px; font-size:12px; color:var(--text-sec); min-height:18px; }
+    .nm-preview b { color:var(--text-main); }
+    .nm-go { width:100%; padding:14px; border:0; border-radius:99px; cursor:pointer; font:inherit; font-size:14px; font-weight:800;
+      background:var(--fore-green); color:#fff; transition:background .12s, transform .12s; }
+    .nm-go:active { background:var(--fore-dark); transform:scale(.99); }
+    .nm-go:disabled { background:#B9C7C0; cursor:default; transform:none; }
+    .nm-cancel { display:none; width:100%; margin-top:6px; padding:10px; border:0; background:none; cursor:pointer;
+      font:inherit; font-size:13px; font-weight:700; color:var(--text-sec); }
+    .nm-overlay.can-cancel .nm-cancel { display:block; }
+    .nm-go:focus-visible, .nm-cancel:focus-visible, .buyer-edit:focus-visible { outline:3px solid rgba(0,96,65,.35); outline-offset:2px; }
   </style>
 </head>
 <body>
+
+<div class="nm-overlay" id="nm-overlay" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+  <div class="nm-card">
+    <h2 id="nm-title">Nama Anda</h2>
+    <p>Nama ini dipakai di seluruh simulasi: sapaan, kode pesanan, dan penerima paket.</p>
+    <input class="nm-input" id="nm-input" type="text" maxlength="20" autocomplete="off" placeholder="Ketik nama, misalkan Andi" aria-label="Nama pembeli" />
+    <div class="nm-preview" id="nm-preview"></div>
+    <button class="nm-go" id="nm-go" type="button" disabled>Mulai simulasi</button>
+    <button class="nm-cancel" id="nm-cancel" type="button">Batal</button>
+  </div>
+</div>
 
 <div class="sim-toolbar">
   <button class="sim-btn active" id="tb-customer" onclick="switchPOV('customer')">
@@ -2231,7 +2343,7 @@
       <!-- Greeting Card: Hi ELANG! -->
       <div class="v5-greeting-card">
         <div class="v5-greeting-top">
-          <div class="v5-greeting-name">Hi ELANG!</div>
+          <div class="v5-greeting-name">Hi <span data-buyer>ELANG</span>!</div>
           <img src="data:image/jpeg;base64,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" alt="Poin Coins" class="v5-coins-img" />
         </div>
         <div class="v5-greeting-pills">
@@ -2377,7 +2489,7 @@
 
       <div id="vtab-pts" style="display:none; padding:12px 14px;">
         <div style="background:#fff; border-radius:14px; border:1px solid var(--border); padding:18px; text-align:center;">
-          <div style="font-size:12px; color:var(--text-sec);">Total Poin FOREwards ELANG</div>
+          <div style="font-size:12px; color:var(--text-sec);">Total Poin FOREwards <span data-buyer>ELANG</span></div>
           <div style="font-size:32px; font-weight:900; color:var(--fore-green); margin:6px 0;" id="vch-points-txt">7 Poin</div>
           <div style="font-size:11.5px; color:var(--text-sec);">Kumpulkan poin dari setiap transaksi selesai.</div>
         </div>
@@ -2407,7 +2519,7 @@
         </div>
         <div id="orders-active-card" style="display:none; background:#fff; border-radius:16px; padding:14px; border:1px solid var(--border); cursor:pointer;" onclick="goScreen('scr-detail')">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:13.5px;">1206 - ELANG</strong>
+            <strong style="font-size:13.5px;"><span data-order>1206</span> - <span data-buyer>ELANG</span></strong>
             <span class="aktif-pill" id="ord-list-badge">Mencari Driver</span>
           </div>
           <div style="font-size:12px; color:var(--text-sec);" id="ord-list-desc">Iced Butterscotch Sea Salt Latte • Plaza Ambarrukmo</div>
@@ -2440,10 +2552,11 @@
     <div class="simple-header"><h2 style="padding-right:0;">Akun</h2></div>
     <div class="scroll-area" style="padding:14px;">
       <div style="background:#fff; border-radius:16px; padding:16px; border:1px solid var(--border); display:flex; gap:12px; align-items:center; margin-bottom:12px;">
-        <div style="width:48px; height:48px; border-radius:50%; background:var(--fore-green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;">E</div>
+        <div style="width:48px; height:48px; border-radius:50%; background:var(--fore-green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;"><span data-buyer-initial>E</span></div>
         <div>
-          <div style="font-size:16px; font-weight:800;">ELANG</div>
+          <div style="font-size:16px; font-weight:800;"><span data-buyer>ELANG</span></div>
           <div style="font-size:11.5px; color:var(--text-sec);">Member Signature Aktif • Yogyakarta</div>
+          <button type="button" class="buyer-edit" onclick="openNameModal(false)">Ubah nama</button>
         </div>
       </div>
       <div style="background:#fff; border-radius:14px; padding:14px; border:1px solid var(--border); font-size:12.5px; line-height:1.55; color:var(--text-sec);">
@@ -3145,7 +3258,7 @@
         </button>
         <h2>Detail Pesanan</h2>
       </div>
-      <div class="order-code-pill">1206 - ELANG</div>
+      <div class="order-code-pill"><span data-order>1206</span> - <span data-buyer>ELANG</span></div>
     </div>
 
     <div class="detail-body-wrap">
@@ -3200,10 +3313,34 @@
         </div>
 
         <div id="tobe-timeout-panel" style="display:none;">
-          <div style="font-size:11.5px; font-weight:700; margin:9px 0 6px;">Pilih Tindak Lanjut (Batas Waktu Habis):</div>
-          <button class="btn-fore-pill" style="margin-bottom:7px; font-size:12px;" onclick="actionKeepWaiting()">1. Tetap Menunggu Driver (Perpanjang 10 Menit)</button>
-          <button class="btn-fore-pill warn" style="margin-bottom:7px; font-size:12px;" onclick="actionSwitchPickup()">2. Ubah ke Pick Up (Refund Delivery & Order Baru)</button>
-          <button class="btn-fore-pill danger" style="font-size:12px;" onclick="actionCancelRefund()">3. Batalkan Pesanan & Ajukan Refund</button>
+          <div class="to-head"><b>Pilih tindak lanjut</b><span>Pesanan belum diproses gerai</span></div>
+
+          <button class="to-opt keep" onclick="actionKeepWaiting()">
+            <span class="to-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></span>
+            <span class="to-txt">
+              <span class="to-title">Tetap tunggu driver</span>
+              <span class="to-desc">Pencarian diperpanjang 10 menit, tanpa pesan ulang</span>
+            </span>
+            <svg class="to-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+
+          <button class="to-opt pickup" onclick="actionSwitchPickup()">
+            <span class="to-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class="to-txt">
+              <span class="to-title">Ubah ke Pick Up</span>
+              <span class="to-desc">Ongkir dikembalikan, lalu buat pesanan baru untuk diambil di gerai</span>
+            </span>
+            <svg class="to-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+
+          <button class="to-opt cancel" onclick="actionCancelRefund()">
+            <span class="to-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg></span>
+            <span class="to-txt">
+              <span class="to-title">Batalkan pesanan dan refund</span>
+              <span class="to-desc">Dana kembali ke metode pembayaranmu</span>
+            </span>
+            <svg class="to-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
         </div>
 
         <div class="garansi-card">
@@ -3264,7 +3401,7 @@
       <div class="bottom-sheet" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
         <div style="text-align:center; font-size:16px; font-weight:800;">Bagaimana Pesananmu?</div>
-        <div style="text-align:center; font-size:11.5px; color:var(--text-sec); margin-top:3px;">Rangkuman GoSend: Paket sudah dikirim ke ELANG</div>
+        <div style="text-align:center; font-size:11.5px; color:var(--text-sec); margin-top:3px;">Rangkuman GoSend: Paket sudah dikirim ke <span data-buyer>ELANG</span></div>
         <div class="star-row" id="star-row">
           <button class="star-btn lit" onclick="setStars(1)">★</button>
           <button class="star-btn lit" onclick="setStars(2)">★</button>
@@ -3331,7 +3468,7 @@
           <circle cx="0" cy="0" r="13" fill="#D9532F" stroke="#fff" stroke-width="2.5"/>
           <path d="M0 -4 L0 4 M-3.5 1 L0 4.5 L3.5 1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
           <rect x="-60" y="-34" width="120" height="17" rx="8" fill="#fff" opacity="0.94"/>
-          <text x="0" y="-22.5" text-anchor="middle" fill="#1A1F1D" font-size="9" font-weight="700">ELANG (FEB UNY)</text>
+          <text x="0" y="-22.5" text-anchor="middle" fill="#1A1F1D" font-size="9" font-weight="700"><tspan data-buyer>ELANG</tspan> (FEB UNY)</text>
         </g>
 
         <!-- Driver Live Marker -->
@@ -3394,56 +3531,82 @@
 
   <!-- ==================== 10B. HP PELANGGAN (GOJEK / GOSEND APP) ==================== -->
   <div class="screen" id="scr-gojek">
-    <div class="gj-header">
-      <div class="gj-header-top">
-        <div class="gj-logo-wrap">
-          <span class="gj-logo-dot">●</span>
-          <span>gojek</span>
-        </div>
-        <span class="gj-tag">GoSend Instant</span>
-      </div>
-      <div class="gj-gopay-bar">
-        <div class="gj-gopay-bal">
-          <div style="font-size:10px; font-weight:800; color:#00AED6; letter-spacing:0.2px;">gopay</div>
-          <div style="font-size:14px; font-weight:900; color:#161B19;" id="gj-gopay-bal-txt">Rp 1.000.000</div>
-        </div>
-        <div style="display:flex; gap:14px; padding-right:6px; font-size:10.5px; font-weight:700; text-align:center;">
-          <div>
-            <div style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;">↑</div>
-            Bayar
+    <div class="scroll-area" id="gj-scroll" style="padding-bottom:10px;">
+      <div class="gj-top">
+        <div class="gj-search-row">
+          <div class="gj-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1F1D" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            Ayam Goreng
           </div>
-          <div>
-            <div style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;">+</div>
-            Isi Saldo
+          <div class="gj-hangus">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2200" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.5l2.5 1.5M9.5 3h5"/></svg>
+            <span>Akan<br>hangus</span>
           </div>
-          <div>
-            <div style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;">≡</div>
-            Riwayat
+          <div class="gj-avatar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#00A619"><circle cx="12" cy="7.5" r="4.3"/><path d="M3.5 21c0-4.6 3.8-7.3 8.5-7.3s8.5 2.7 8.5 7.3c0 .8-.6 1.3-1.4 1.3H4.9c-.8 0-1.4-.5-1.4-1.3z"/></svg>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div class="gj-services">
-      <div class="gj-srv">
-        <div class="gj-srv-ico" style="background:#E6F7E8; color:#00880D;">🛵</div>
-        <span>GoRide</span>
-      </div>
-      <div class="gj-srv">
-        <div class="gj-srv-ico" style="background:#E6F7E8; color:#00880D;">🚗</div>
-        <span>GoCar</span>
-      </div>
-      <div class="gj-srv">
-        <div class="gj-srv-ico" style="background:#FDECEC; color:#D9383A;">🍽️</div>
-        <span>GoFood</span>
-      </div>
-      <div class="gj-srv active">
-        <div class="gj-srv-ico" style="background:#00880D; color:#FFFFFF; box-shadow:0 3px 10px rgba(0,136,13,0.3);">📦</div>
-        <span>GoSend</span>
-      </div>
-    </div>
+        <div class="gj-promo">
+          <span class="gj-promo-label">KAPAN TERAKHIR KALI?</span>
+          <div style="width:58%; position:relative; z-index:2;">
+            <h3>Pulang masih lihat matahari &amp; ga mikir masak apa</h3>
+            <small>Ada promo spesial buat kamu</small>
+          </div>
+          <div class="gj-promo-art">
+            <div style="position:absolute; right:-6px; bottom:6px; font-size:70px; opacity:0.92; transform:scaleX(-1); filter:grayscale(0.15);">🚗</div>
+            <div style="position:absolute; left:2px; top:18px; font-size:58px;">🛵</div>
+            <div style="position:absolute; left:6px; bottom:4px; font-size:30px;">🧋</div>
+            <div style="position:absolute; left:40px; bottom:2px; font-size:32px;">🍗</div>
+          </div>
+        </div>
 
-    <div class="scroll-area" style="padding-bottom:22px;">
+        <div class="gj-wallet">
+          <div style="display:flex; align-items:center; gap:11px;">
+            <div style="width:40px; height:40px; border-radius:50%; background:#EEF1EF; display:flex; align-items:center; justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#1AA3E0"><rect x="3" y="6" width="18" height="14" rx="3.5"/><path d="M5 6l11-3v3z" opacity=".75"/><circle cx="16.5" cy="13" r="1.6" fill="#fff"/></svg>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:15.5px; font-weight:800; color:#161B19;">
+                <span id="gj-gopay-bal-txt">Rp 1.000.000</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5550" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>
+              </div>
+              <div style="font-size:12.5px; color:#66706B; margin-top:1px;">48 coins</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <div class="gj-wact"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></span>Bayar</div>
+            <div class="gj-wact"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 4h9a2 2 0 0 1 2 2v4M6 4v14M6 9h6M6 13h4"/><circle cx="16.5" cy="16.5" r="4" fill="#fff" stroke="none"/></svg></span>Riwayat</div>
+            <div class="gj-wact"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></span>Lainnya<span class="gj-wbadge">8</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gj-svc-grid">
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#DDF6C8;"><span class="gj-svc-badge">~5RB</span>🛵</div>GoRide</div>
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#DDF6C8;"><span class="gj-svc-badge">7rb</span>🚗</div>GoCar</div>
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#FBDADA;"><span class="gj-svc-badge">50%</span>
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#D9383A" stroke-width="3.6" stroke-linecap="round"><path d="M11 7v9a4 4 0 0 0 8 0V7M15 7v27"/><ellipse cx="28" cy="14" rx="4.6" ry="7.5" fill="#D9383A" stroke="none"/><path d="M28 20v14"/></svg></div>GoFood</div>
+        <div class="gj-svc" onclick="document.getElementById('gj-orders-anchor').scrollIntoView({behavior:'smooth'})"><div class="gj-svc-tile" style="background:#DDF6C8;"><span class="gj-svc-badge">7rb</span>
+          <svg width="38" height="38" viewBox="0 0 40 40"><path d="M5 12 20 5.5 35 12 20 18.5z" fill="#4CCB5A"/><path d="M5 12v17l15 6.5V18.5z" fill="#139A2B"/><path d="M35 12v17l-15 6.5V18.5z" fill="#0C7A20"/><path d="M12.5 30v-8.5m-3.2 3.2 3.2-3.2 3.2 3.2" stroke="#FFD43B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>GoSend</div>
+
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#FBDADA;"><span class="gj-svc-badge">30MINS</span>🛒</div>GoMart</div>
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#D9F1FB;">
+          <svg width="34" height="34" viewBox="0 0 40 40"><rect x="9" y="6" width="16" height="24" rx="7" transform="rotate(-35 17 18)" fill="#1FB2E8"/><rect x="16" y="12" width="14" height="22" rx="6.5" transform="rotate(-35 23 23)" fill="#0C8FD0" opacity=".9"/></svg></div>GoPay Later</div>
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#DDF6C8;"><span class="gj-svc-badge">Rp7</span>
+          <svg width="38" height="38" viewBox="0 0 40 40"><text x="10" y="33" font-size="38" font-weight="900" font-style="italic" fill="#0A9B2B" font-family="Arial Black, Arial, sans-serif">7</text><text x="2" y="36" font-size="14">🛵</text></svg></div>GOJEK7AN</div>
+        <div class="gj-svc"><div class="gj-svc-tile" style="background:#ECEEED; border-radius:50%; width:46px; height:46px; margin:4px 0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#2B2F2E"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="7" r="3.2"/><circle cx="7" cy="17" r="3.2"/><circle cx="17" cy="17" r="3.2"/></svg></div>Lainnya</div>
+      </div>
+
+      <div class="gj-plus">
+        <span class="tkt" style="left:8px; transform:rotate(-14deg);">%</span>
+        <span class="tkt" style="right:8px; transform:rotate(14deg);">%</span>
+        <div style="font-size:12.5px; font-weight:600; color:#1A2A14;">Pasti dapet diskon tiap hari</div>
+        <button>Lihat keuntungan <b style="font-style:italic; font-weight:900;">PLUS</b> →</button>
+      </div>
+
+      <div id="gj-orders-anchor"></div>
       <!-- State 1: Tidak ada pengiriman GoSend aktif -->
       <div class="gj-card" id="gj-empty-card">
         <div style="text-align:center; padding:16px 8px;">
@@ -3459,7 +3622,7 @@
       <!-- State 2: Sedang mencari driver / Timeout -->
       <div class="gj-card" id="gj-search-card" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:14px; color:#161B19;">Permintaan GoSend #1206</strong>
+          <strong style="font-size:14px; color:#161B19;">Permintaan GoSend #<span data-order>1206</span></strong>
           <span id="gj-search-badge" style="background:#E8F7EA; color:#00880D; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:99px;">Mencari Driver</span>
         </div>
         <div style="background:#F2FAF3; border:1px solid #C5E8C9; border-radius:12px; padding:12px; text-align:center; margin-bottom:12px;" id="gj-search-box">
@@ -3535,7 +3698,7 @@
           <circle cx="0" cy="0" r="13" fill="#D9532F" stroke="#fff" stroke-width="2.5"/>
           <path d="M0 -4 L0 4 M-3.5 1 L0 4.5 L3.5 1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
           <rect x="-60" y="-34" width="120" height="17" rx="8" fill="#fff" opacity="0.94"/>
-          <text x="0" y="-22.5" text-anchor="middle" fill="#1A1F1D" font-size="9" font-weight="700">ELANG (FEB UNY)</text>
+          <text x="0" y="-22.5" text-anchor="middle" fill="#1A1F1D" font-size="9" font-weight="700"><tspan data-buyer>ELANG</tspan> (FEB UNY)</text>
         </g>
 
         <!-- Driver Live Marker -->
@@ -3561,7 +3724,7 @@
         </div>
 
         <div style="background:#F7FAF8; border-radius:10px; padding:9px 11px; font-size:12px; margin-bottom:11px;">
-          <div style="font-size:10.5px; color:#66706B; margin-bottom:2px;">Paket dari Fore Coffee (#1206)</div>
+          <div style="font-size:10.5px; color:#66706B; margin-bottom:2px;">Paket dari Fore Coffee (#<span data-order>1206</span>)</div>
           <div style="font-weight:800; color:#161B19;" id="gj-order-summary">1x Iced Butterscotch Sea Salt Latte</div>
           <div style="font-size:11px; color:#5C6661; margin-top:2px;"><span data-store-name>Plaza Ambarrukmo Yogyakarta</span> → <span data-addr-title>FEB UNY Karangmalang</span></div>
         </div>
@@ -3570,6 +3733,52 @@
           Majukan Driver → Menuju FEB UNY Karangmalang
         </button>
       </div>
+      <div class="gj-sec-title">Pilihan kamu biasanya</div>
+      <div class="gj-rec-row">
+        <div class="gj-rec">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <div style="flex:1;">
+              <div class="gj-rec-logo">goride <i>CEPAAAT»</i></div>
+              <div style="font-size:15px; margin-top:9px; line-height:1.25; color:#161B19;">Ke <b>FEB UNY</b></div>
+            </div>
+            <div style="width:68px; height:56px; border-radius:12px; background:#DDF6C8; display:flex; align-items:center; justify-content:center; font-size:34px; flex-shrink:0;">🛵</div>
+          </div>
+          <div class="gj-rec-foot"><span>Biasanya ke sini</span><b>Buka</b></div>
+        </div>
+        <div class="gj-rec">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <div style="flex:1;">
+              <div class="gj-rec-logo" style="color:#D9383A;">gofood</div>
+              <div style="font-size:15px; margin-top:9px; line-height:1.25; color:#161B19;"><b>Warung Ayam Goreng</b></div>
+            </div>
+          </div>
+          <div class="gj-rec-foot"><span>Diskon 23rb</span><b>Pesan</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="gj-spin" id="gj-spin">
+      <span class="x" onclick="document.getElementById('gj-spin').style.display='none'">✕</span>
+      <div class="hex"><div class="wheel"></div></div>
+      <span class="pill">SPIN ›</span>
+    </div>
+
+    <div class="gj-nav">
+      <button class="gj-nav-item active">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#00A619"><path d="M12 3 2.5 11.2c-.5.4-.2 1.3.5 1.3H5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-7.5h2c.7 0 1-.9.5-1.3z"/></svg>
+        Beranda
+      </button>
+      <button class="gj-nav-item">
+        <svg width="26" height="26" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" transform="rotate(45 12 12)" fill="#4A5550"/><path d="M9 15l6-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="9.3" cy="9.3" r="1.3" fill="#fff"/><circle cx="14.7" cy="14.7" r="1.3" fill="#fff"/></svg>
+        Promo
+      </button>
+      <button class="gj-nav-item" onclick="document.getElementById('gj-orders-anchor').scrollIntoView({behavior:'smooth'})">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#4A5550"><path d="M5 3h10a2 2 0 0 1 2 2v5.1a6 6 0 0 0-7 8.4V19H5z" opacity=".95"/><circle cx="17" cy="16.5" r="4.6" fill="#fff" stroke="#4A5550" stroke-width="2"/><path d="M17 14.3v2.4l1.5 1" stroke="#4A5550" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+        Pesanan
+      </button>
+      <button class="gj-nav-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#4A5550"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M12 7.5v3.5M12 13.2v.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        Chat
+      </button>
     </div>
   </div>
 
@@ -3604,7 +3813,7 @@
 
       <div class="outlet-card" id="outlet-active" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:15px;">1206 — ELANG</strong>
+          <strong style="font-size:15px;"><span data-order>1206</span> — <span data-buyer>ELANG</span></strong>
           <span id="outlet-mode-tag" style="background:var(--fore-green); color:#fff; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:99px;">DELIVERY</span>
         </div>
         <div style="background:#F7FAF8; border-radius:10px; padding:10px; margin-bottom:10px; font-size:12px;">
@@ -3629,13 +3838,11 @@
 
   const storesList = [
     { name: 'Plaza Ambarrukmo Yogyakarta', dist: '1.5 km' },
-    { name: 'Seturan Yogyakarta', dist: '2.4 km' },
-    { name: 'Kusumanegara Yogyakarta', dist: '3.2 km' }
+    { name: 'Seturan Yogyakarta', dist: '2.4 km' }
   ];
   const addrList = [
     { title: 'FEB UNY Karangmalang', short: 'Jl. Colombo No.1, Karangmalang, Depok...', full: 'Fakultas Ekonomi dan Bisnis UNY, Jl. Colombo No.1, Karangmalang, Caturtunggal, Depok, Sleman, DIY' },
-    { title: 'Lokasimu Saat ini', short: '69JX+X32, Kaliwaru, Condongcatur...', full: '69JX+X32, Kaliwaru, Condongcatur, Kec. Depok, Sleman, DIY' },
-    { title: 'Gang Sido Luhur', short: '59QJ+9Q2, Gg. Sido Luhur, Pandeyan...', full: '59QJ+9Q2, Gg. Sido Luhur, Pandeyan, Kec. Umbulharjo, Yogyakarta' }
+    { title: 'Lokasimu Saat ini', short: '69JX+X32, Kaliwaru, Condongcatur...', full: '69JX+X32, Kaliwaru, Condongcatur, Kec. Depok, Sleman, DIY' }
   ];
   let curStoreIdx = 0;
   let curAddrIdx = 0;
@@ -5345,15 +5552,15 @@
     const adTitle = addrList[curAddrIdx].title;
 
     if (orderStatus === 'idle' || appMode === 'pickup' || orderStatus === 'cancelled') {
-      emptyCard.style.display = 'block';
+      emptyCard.style.display = (orderStatus === 'idle') ? 'none' : 'block';
       searchCard.style.display = 'none';
       activeCard.style.display = 'none';
       if (appMode === 'pickup' && orderStatus !== 'idle') {
         document.getElementById('gj-empty-title').innerText = 'Pesanan Fore Saat Ini Pick Up';
-        document.getElementById('gj-empty-desc').innerText = 'Pesanan #1206 diambil langsung di ' + stName + ' tanpa pengiriman GoSend.';
+        document.getElementById('gj-empty-desc').innerText = 'Pesanan #' + orderNo + ' diambil langsung di ' + stName + ' tanpa pengiriman GoSend.';
       } else if (orderStatus === 'cancelled') {
         document.getElementById('gj-empty-title').innerText = 'Permintaan GoSend Dibatalkan';
-        document.getElementById('gj-empty-desc').innerText = 'Pesanan Delivery #1206 telah dibatalkan oleh pelanggan.';
+        document.getElementById('gj-empty-desc').innerText = 'Pesanan Delivery #' + orderNo + ' telah dibatalkan oleh pelanggan.';
       } else {
         document.getElementById('gj-empty-title').innerText = 'Belum Ada Pengiriman GoSend Aktif';
         document.getElementById('gj-empty-desc').innerHTML = 'Buat pesanan <strong>Delivery</strong> di aplikasi <strong>Fore Coffee</strong> untuk memantau status pencarian driver & pelacakan GoSend secara real-time di sini.';
@@ -5400,13 +5607,14 @@
       advBtn.innerText = 'Simulasi: Paket Sudah Dikirim & Diterima';
     } else if (orderStatus === 'done') {
       marker.setAttribute('transform', 'translate(96, 94)');
-      etaTxt.innerText = `Paket sudah dikirim • Diterima ELANG (${adTitle})`;
+      etaTxt.innerText = `Paket sudah dikirim • Diterima ${buyerName} (${adTitle})`;
       advBtn.disabled = true;
       advBtn.innerText = '✓ Paket Sudah Dikirim';
     }
   }
 
   function completePayment() {
+    newOrderNo();
     const pm = getSelectedPayment();
     const isDel = appMode === 'delivery';
     const subtotal = getCartSubtotal();
@@ -5441,7 +5649,7 @@
       document.getElementById('ord-list-badge').innerText = 'Diproses (Pick Up)';
       document.getElementById('tobe-status-box').className = 'tobe-search-box';
       document.getElementById('tobe-headline').innerText = 'Barista Sedang Membuat Pesanan Pick Up';
-      document.getElementById('tobe-subtext').innerText = 'Barista kami sedang membuat pesananmu dengan nomor 1206. Tunggu sebentar, ya!';
+      document.getElementById('tobe-subtext').innerText = 'Barista kami sedang membuat pesananmu dengan nomor ' + orderNo + '. Tunggu sebentar, ya!';
       document.getElementById('tobe-timer-wrap').style.display = 'none';
       document.getElementById('tobe-timeout-panel').style.display = 'none';
       document.getElementById('btn-track-wrap').style.display = 'none';
@@ -5472,7 +5680,7 @@
 
     document.getElementById('outlet-empty').style.display = 'block';
     document.getElementById('outlet-active').style.display = 'none';
-    document.getElementById('outlet-empty-title').innerText = 'Pesanan #1206 Masih Menunggu Driver';
+    document.getElementById('outlet-empty-title').innerText = 'Pesanan #' + orderNo + ' Masih Menunggu Driver';
     document.getElementById('outlet-empty-desc').innerText = 'Pesanan belum masuk ke antrean barista sebelum sistem Driver Matching mendapatkan driver.';
 
     document.getElementById('gojek-notif-badge').classList.add('show');
@@ -5528,7 +5736,7 @@
     document.getElementById('ord-list-badge').innerText = 'Diproses Barista';
     document.getElementById('tobe-status-box').className = 'tobe-search-box';
     document.getElementById('tobe-headline').innerText = 'Driver Ditemukan! Pesanan Diproses';
-    document.getElementById('tobe-subtext').innerText = 'Barista kami sedang membuat pesananmu dengan nomor 1206. Tunggu sebentar, ya!';
+    document.getElementById('tobe-subtext').innerText = 'Barista kami sedang membuat pesananmu dengan nomor ' + orderNo + '. Tunggu sebentar, ya!';
     document.getElementById('tobe-timer-wrap').style.display = 'none';
     document.getElementById('tobe-timeout-panel').style.display = 'none';
     document.getElementById('btn-track-wrap').style.display = 'block';
@@ -5555,7 +5763,7 @@
     document.getElementById('outlet-prod-txt').innerText = `${cartItem.qty}x ${cartItem.fullName}`;
     document.getElementById('outlet-opts-txt').innerText = cartItem.opts;
     document.getElementById('outlet-driver-txt').innerHTML = isPickup
-      ? '<strong>Pengambil:</strong> Pelanggan (ELANG) langsung di gerai'
+      ? '<strong>Pengambil:</strong> Pelanggan (' + escHtml(buyerName) + ') langsung di gerai'
       : '<strong>Driver Terkonfirmasi:</strong> Ahmad Hudiya Alhaq (AB 2931 DAD)';
     const btn = document.getElementById('btn-barista-done');
     btn.disabled = false;
@@ -5665,7 +5873,7 @@
     } else if (driverStage === 1) {
       driverStage = 2;
       document.getElementById('driver-marker').setAttribute('transform', 'translate(96, 94)');
-      document.getElementById('map-eta-txt').innerText = `Paket sudah dikirim • Diterima ELANG (${adTitle})`;
+      document.getElementById('map-eta-txt').innerText = `Paket sudah dikirim • Diterima ${buyerName} (${adTitle})`;
       document.getElementById('btn-sim-arrive').disabled = true;
       document.getElementById('btn-sim-arrive').innerText = '✓ Paket Sudah Dikirim';
       finishOrderCommon('Pesanan Selesai & Terkirim!');
@@ -5684,12 +5892,12 @@
     document.getElementById('vch-points-txt').innerText = totalPoints + ' Poin';
     document.getElementById('ord-list-badge').innerText = 'Selesai';
     document.getElementById('tobe-headline').innerText = headline;
-    document.getElementById('tobe-subtext').innerText = 'Rangkuman GoSend: Paket sudah dikirim. +4 Poin FOREwards ditambahkan ke akun ELANG.';
+    document.getElementById('tobe-subtext').innerText = 'Rangkuman GoSend: Paket sudah dikirim. +4 Poin FOREwards ditambahkan ke akun ' + buyerName + '.';
     document.getElementById('btn-review-wrap').style.display = 'block';
     document.getElementById('history-list').insertAdjacentHTML('afterbegin', `
       <div style="background:#fff; border-radius:14px; padding:13px; border:1px solid var(--border); margin-bottom:10px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong style="font-size:13px;">#1206 • ${stName}</strong>
+          <strong style="font-size:13px;">#${orderNo} • ${stName}</strong>
           <span style="font-size:11px; color:var(--fore-green); font-weight:700;">Selesai</span>
         </div>
         <div style="font-size:11.5px; color:var(--text-sec);">${cartItem.qty}x ${cartItem.fullName} • ${formatRp(cartItem.subtotal)}</div>
@@ -5697,7 +5905,7 @@
     `);
     syncDemoPanelUI();
     syncGojekUI();
-    showToast('Pesanan Selesai!', 'Paket sudah dikirim ke ELANG. +4 Poin FOREwards!', false);
+    showToast('Pesanan Selesai!', 'Paket sudah dikirim ke ' + buyerName + '. +4 Poin FOREwards!', false);
   }
 
   function openReviewModal() { document.getElementById('review-modal').classList.add('show'); }
@@ -5727,6 +5935,8 @@
     selectedPaymentId = 'shopeepay';
     curStoreIdx = 0;
     curAddrIdx = 0;
+    lastOrderNo = null;
+    pendingOrderNo = null;
     lastForeScreen = 'scr-home';
     paymentMethods.forEach(m => {
       if (m.id === 'shopeepay' || m.id === 'gopay') {
@@ -5830,6 +6040,76 @@
 
   applyHeroTheme(0);
   restartHeroAuto();
+
+  // ===== Nomor pesanan =====
+  // Pesanan pertama acak 1200-1210; pesanan berikutnya +5 s.d. +15 dari nomor sebelumnya.
+  let orderNo = 1206;
+  let lastOrderNo = null;
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  let pendingOrderNo = null;
+  function peekOrderNo() {
+    if (pendingOrderNo === null) pendingOrderNo = (lastOrderNo === null) ? randInt(1200, 1210) : lastOrderNo + randInt(5, 15);
+    return pendingOrderNo;
+  }
+  function newOrderNo() {
+    lastOrderNo = peekOrderNo();
+    pendingOrderNo = null;
+    orderNo = lastOrderNo;
+    applyOrderNo();
+  }
+  function applyOrderNo() {
+    document.querySelectorAll('[data-order]').forEach(el => { el.textContent = orderNo; });
+  }
+
+  // ===== Nama pembeli =====
+  let buyerName = 'ELANG';
+  function escHtml(t) {
+    return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function cleanBuyer(v) { return String(v || '').replace(/\s+/g, ' ').trim().toUpperCase(); }
+  function applyBuyerName() {
+    document.querySelectorAll('[data-buyer]').forEach(el => { el.textContent = buyerName; });
+    const initial = Array.from(buyerName)[0] || 'E';
+    document.querySelectorAll('[data-buyer-initial]').forEach(el => { el.textContent = initial; });
+  }
+  function openNameModal(isFirst) {
+    const ov = document.getElementById('nm-overlay');
+    const input = document.getElementById('nm-input');
+    ov.classList.toggle('can-cancel', !isFirst);
+    const examples = ['Andi', 'Bella', 'Cindy', 'Daffa'];
+    input.placeholder = 'Ketik nama, misalkan ' + examples[Math.floor(Math.random() * examples.length)];
+    let saved = '';
+    try { saved = localStorage.getItem('fore-sim-buyer') || ''; } catch (e) {}
+    input.value = isFirst ? saved : (buyerName === 'ELANG' && !saved ? '' : buyerName);
+    updateNamePreview();
+    ov.classList.add('show');
+    setTimeout(() => { input.focus(); input.select(); }, 30);
+  }
+  function closeNameModal() { document.getElementById('nm-overlay').classList.remove('show'); }
+  function updateNamePreview() {
+    const v = cleanBuyer(document.getElementById('nm-input').value);
+    document.getElementById('nm-go').disabled = !v;
+    document.getElementById('nm-preview').innerHTML = v
+      ? 'Nama ini muncul di kode pesanan, mis. <b>' + peekOrderNo() + ' - ' + escHtml(v) + '</b>'
+      : '';
+  }
+  function submitBuyerName() {
+    const v = cleanBuyer(document.getElementById('nm-input').value);
+    if (!v) return;
+    buyerName = v;
+    try { localStorage.setItem('fore-sim-buyer', v); } catch (e) {}
+    applyBuyerName();
+    closeNameModal();
+  }
+  document.getElementById('nm-input').addEventListener('input', updateNamePreview);
+  document.getElementById('nm-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitBuyerName(); });
+  document.getElementById('nm-go').addEventListener('click', submitBuyerName);
+  document.getElementById('nm-cancel').addEventListener('click', closeNameModal);
+  document.addEventListener('keydown', e => {
+    const ov = document.getElementById('nm-overlay');
+    if (e.key === 'Escape' && ov.classList.contains('show') && ov.classList.contains('can-cancel')) closeNameModal();
+  });
+  openNameModal(true);
 
 </script>
 </body>
